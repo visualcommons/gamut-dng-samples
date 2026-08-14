@@ -1,0 +1,181 @@
+# Provenance and decode expectations for the real-camera DNG corpus.
+#
+# Consumed by `tooling/gamut-dng-real-conformance` in the gamut repository. Every `expect` value
+# below was *measured* from the file, never guessed: the harness asserts them, so a drift in
+# gamut-dng's behaviour fails the tier rather than passing quietly.
+#
+# `sha256` is the file as committed here, which matches raw.pixls.us's own published checksum for
+# the upstream sample — that is how the CC0 provenance of each file was verified.
+#
+# Fields:
+#   decodes              whether DngDecoder::decode must succeed
+#   error_kind           for decodes = false, the required gamut_core::ErrorKind
+#   unaccounted_bytes    bytes the file's own structures do not account for (vendor preamble,
+#                        inter-structure filler, appended trailer) — named, not dropped
+#   raw_digest           expected DigestCheck verdict: "absent" or "match"
+
+[[sample]]
+path    = "apple/iphone-12-pro/IMG_1361.DNG"
+camera  = "Apple iPhone 12 Pro (ProRAW)"
+sha256  = "e91e77a4533ed7cce551d83330676ea5c47dd5e55fb38adda7819366afdbdfc2"
+license = "CC0-1.0"
+source  = "https://raw.pixls.us/data/Apple/iPhone%2012%20Pro/IMG_1361.DNG"
+covers  = "Big-endian ProRAW: tiled 12-bit LinearRaw, LinearizationTable, ProfileGainTableMap, a semantic-mask sub-IFD, and a real 1268-byte MakerNote that must survive a rewrite pinned in place."
+[sample.expect]
+dng_version          = "1.4.0.0"
+byte_order           = "big"
+dims                 = [4032, 3024]
+bits                 = 12
+samples              = 3
+photometry           = "LinearRaw"
+compression          = "LosslessJpeg"
+tiled                = [504, 378]
+chunks               = 64
+sub_images           = 2
+undecoded_sub_images = 2
+gain_table_map       = true
+profile              = true
+decodes              = true
+rewritable           = true
+maker_note           = "Pinned"
+raw_digest           = "absent"
+unaccounted_spans    = 1
+unaccounted_bytes    = 10
+
+[[sample]]
+path    = "adobe-dng-converter/canon-5d3/uncompressed.DNG"
+camera  = "Canon EOS 5D Mark III (via Adobe DNG Converter)"
+sha256  = "95dc76a2f255e623acaa5149b320389f7da7c995da890c3e0d511c0ff681b2e1"
+license = "CC0-1.0"
+source  = "https://raw.pixls.us/data/Adobe%20DNG%20Converter/Canon%20EOS%205D%20Mark%20III/5G4A9394-uncompressed.DNG"
+covers  = "Compression 1: a single 5920x3950 16-bit CFA strip, the largest uncompressed payload in the corpus."
+[sample.expect]
+dng_version          = "1.4.0.0"
+byte_order           = "little"
+dims                 = [5920, 3950]
+bits                 = 16
+samples              = 1
+photometry           = "Cfa"
+compression          = "Uncompressed"
+chunks               = 1
+sub_images           = 3
+undecoded_sub_images = 2
+gain_table_map       = false
+profile              = true
+decodes              = true
+rewritable           = true
+maker_note           = "Absent"
+raw_digest           = "match"
+unaccounted_spans    = 0
+unaccounted_bytes    = 0
+
+[[sample]]
+path    = "adobe-dng-converter/canon-5d3/lossless.DNG"
+camera  = "Canon EOS 5D Mark III (via Adobe DNG Converter)"
+sha256  = "3118116735d4f6dd01fd9d6a80ee9aac52a2c2debdc6dcd112bd5e3059044a55"
+license = "CC0-1.0"
+source  = "https://raw.pixls.us/data/Adobe%20DNG%20Converter/Canon%20EOS%205D%20Mark%20III/5G4A9394-compressed-lossless.DNG"
+covers  = "Compression 7 over a CFA mosaic, tiled 256x256 across 384 tiles — the widest tile grid in the corpus."
+[sample.expect]
+dng_version          = "1.4.0.0"
+byte_order           = "little"
+dims                 = [5920, 3950]
+bits                 = 16
+samples              = 1
+photometry           = "Cfa"
+compression          = "LosslessJpeg"
+tiled                = [256, 256]
+chunks               = 384
+sub_images           = 3
+undecoded_sub_images = 2
+gain_table_map       = false
+profile              = true
+decodes              = true
+rewritable           = true
+maker_note           = "Absent"
+raw_digest           = "match"
+unaccounted_spans    = 0
+unaccounted_bytes    = 0
+
+[[sample]]
+path    = "adobe-dng-converter/canon-5d3/lossy.DNG"
+camera  = "Canon EOS 5D Mark III (via Adobe DNG Converter)"
+sha256  = "159326856c29073e845c3c5a9ecf98c6474f43ca15798a88ad5e2baecd0664b7"
+license = "CC0-1.0"
+source  = "https://raw.pixls.us/data/Adobe%20DNG%20Converter/Canon%20EOS%205D%20Mark%20III/5G4A9394-compressed-lossy.DNG"
+covers  = "Compression 34892 (lossy JPEG), a documented gamut-dng deferral: decode must refuse it with a typed Unsupported rather than crash or invent pixels. It is also the only file whose NewRawImageDigest uses the compressed-chunk rule, so its integrity is verifiable even though its image is not decodable."
+[sample.expect]
+dng_version          = "1.4.0.0"
+byte_order           = "little"
+dims                 = [5760, 3840]
+bits                 = 8
+samples              = 3
+photometry           = "LinearRaw"
+compression          = "LossyJpeg"
+tiled                = [480, 480]
+chunks               = 96
+sub_images           = 3
+undecoded_sub_images = 3
+gain_table_map       = false
+profile              = true
+decodes              = false
+error_kind           = "Unsupported"
+rewritable           = true
+maker_note           = "Absent"
+raw_digest           = "match"
+unaccounted_spans    = 0
+unaccounted_bytes    = 0
+
+[[sample]]
+path    = "leica/m-monochrom/L1000622.DNG"
+camera  = "Leica M Monochrom"
+sha256  = "149d5b3fbd5cd40d51c1f56d5e392a81870d129e047a6c8a596447590e7a0e4f"
+license = "CC0-1.0"
+source  = "https://raw.pixls.us/data/Leica/M%20Monochrom/L1000622.DNG"
+covers  = "A DNG 1.0.0.0 monochrome file carrying no colour calibration at all — no ColorMatrix1, no CalibrationIlluminant1, no AsShotNeutral. It must decode to a raw image with no profile rather than failing, and it is the only file with inter-structure filler between directories."
+[sample.expect]
+dng_version          = "1.0.0.0"
+byte_order           = "little"
+dims                 = [5216, 3472]
+bits                 = 16
+samples              = 1
+photometry           = "LinearRaw"
+compression          = "Uncompressed"
+chunks               = 1
+sub_images           = 1
+undecoded_sub_images = 0
+gain_table_map       = false
+profile              = false
+decodes              = true
+rewritable           = true
+maker_note           = "Pinned"
+raw_digest           = "absent"
+unaccounted_spans    = 8
+unaccounted_bytes    = 27
+
+[[sample]]
+path    = "leica/m10/f5381888.dng"
+camera  = "Leica M10"
+sha256  = "26be5e06dfb53a2938dab3ca8f06024533a9c0dd0c652938f39eb48bc325f95e"
+license = "CC0-1.0"
+source  = "https://raw.pixls.us/data/Leica/M10/f5381888.dng"
+covers  = "Raw living in IFD 0 itself rather than a sub-IFD, three preview sub-IFDs with no RowsPerStrip, a 4096-byte MakerNote, and a 651 KB appended trailer — the file that proves the preserving rewrite must carry unaccounted bytes instead of dropping them."
+[sample.expect]
+dng_version          = "1.4.0.0"
+byte_order           = "little"
+dims                 = [5984, 3992]
+bits                 = 16
+samples              = 1
+photometry           = "Cfa"
+compression          = "LosslessJpeg"
+chunks               = 1
+sub_images           = 3
+undecoded_sub_images = 3
+gain_table_map       = false
+profile              = true
+decodes              = true
+rewritable           = true
+maker_note           = "Pinned"
+raw_digest           = "absent"
+unaccounted_spans    = 6
+unaccounted_bytes    = 656329
