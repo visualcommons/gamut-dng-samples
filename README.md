@@ -20,7 +20,7 @@ corpus cannot cover — vendor quirks, real MakerNotes, and the layouts real fir
 
 ## The corpus
 
-Six files, chosen so that each one is the *only* member exercising something:
+Eight files, chosen so that each one is the *only* member exercising something:
 
 | Path | Camera | What it is the only file to prove |
 | ---- | ------ | --------------------------------- |
@@ -30,8 +30,10 @@ Six files, chosen so that each one is the *only* member exercising something:
 | `adobe-dng-converter/canon-5d3/lossy.DNG` | Canon EOS 5D Mark III | `Compression = 34892` (lossy JPEG) — a deliberate gamut deferral, and the only file whose `NewRawImageDigest` uses the compressed-chunk rule |
 | `leica/m-monochrom/L1000622.DNG` | Leica M Monochrom | DNG **1.0.0.0**; monochrome `LinearRaw` at 1 sample/pixel; carries **no** as-shot white balance at all |
 | `leica/m10/f5381888.dng` | Leica M10 | Raw living in **IFD0 itself** rather than a sub-IFD; three preview sub-IFDs with no `RowsPerStrip`; a 4096-byte MakerNote |
+| `pentax/k-50/IMGP1385.DNG` | Pentax K-50 | Written in camera, not by a converter: the body's own MakerNote is the whole of `DNGPrivateData`, opening `PENTAX \0MM` |
+| `ricoh/gr-iiix/R0001005.DNG` | Ricoh GR IIIx | Written in camera: the body's Pentax-format MakerNote is the whole of `DNGPrivateData`, opening `RICOH\0II` (IFD at byte 8, little-endian) |
 
-Total ≈ 178 MiB. They are deliberately kept whole: cropping or re-encoding them would destroy
+Total ≈ 212 MiB. They are deliberately kept whole: cropping or re-encoding them would destroy
 the byte-completeness and stored-digest properties that make them worth testing against.
 
 ## `MANIFEST.toml`
@@ -53,4 +55,4 @@ sha256sum -c <(awk -F'"' '/^path/{p=$2} /^sha256/{print $2"  "p}' MANIFEST.toml)
 2. Add it under `<make>/<model>/`, keeping the file byte-identical to upstream.
 3. Add a `[[sample]]` block with `source`, `sha256`, `license`, and the `expect` table.
 4. Say in the table above what it is the *only* file to prove. If nothing, it is not worth
-   178 MiB of everyone's bandwidth.
+   212 MiB of everyone's bandwidth.

@@ -13,6 +13,9 @@
 #   unaccounted_bytes    bytes the file's own structures do not account for (vendor preamble,
 #                        inter-structure filler, appended trailer) — named, not dropped
 #   raw_digest           expected DigestCheck verdict: "absent" or "match"
+#   in_camera_maker_note the MakerNoteDialect of the note the body itself wrote as the whole of
+#                        the 0th IFD's DNGPrivateData (0xC634): "PentaxDng", "SamsungDng" or
+#                        "RicohDng"; absent when the file carries no such note
 
 [[sample]]
 path    = "apple/iphone-12-pro/IMG_1361.DNG"
@@ -179,3 +182,59 @@ maker_note           = "Pinned"
 raw_digest           = "absent"
 unaccounted_spans    = 6
 unaccounted_bytes    = 656329
+
+[[sample]]
+path    = "pentax/k-50/IMGP1385.DNG"
+camera  = "Pentax K-50"
+sha256  = "9ea1dc1f92df19699aa8b620670c64a84d4ead0172a49cbbd47dea9257d14e67"
+license = "CC0-1.0"
+source  = "https://raw.pixls.us/data/Pentax/K-50/IMGP1385.DNG"
+covers  = "An in-camera Pentax DNG: the body's own MakerNote as the whole of DNGPrivateData, opening `PENTAX \\0MM` (IFD at byte 10, offsets from the note's start), with no Adobe MakN wrapper and no 0x927C MakerNote."
+in_camera_maker_note = "PentaxDng"
+[sample.expect]
+dng_version          = "1.1.0.0"
+byte_order           = "big"
+dims                 = [4960, 3300]
+bits                 = 12
+samples              = 1
+photometry           = "Cfa"
+compression          = "LosslessJpeg"
+chunks               = 1
+sub_images           = 2
+undecoded_sub_images = 1
+gain_table_map       = false
+profile              = true
+decodes              = true
+rewritable           = true
+maker_note           = "Absent"
+raw_digest           = "absent"
+unaccounted_spans    = 7
+unaccounted_bytes    = 151
+
+[[sample]]
+path    = "ricoh/gr-iiix/R0001005.DNG"
+camera  = "Ricoh GR IIIx"
+sha256  = "1e318af31be4baa9949f0ed4af5cfe8ffb2c180e2c12926cd75ac1d029bb0fae"
+license = "CC0-1.0"
+source  = "https://raw.pixls.us/data/Ricoh/GR%20IIIx/R0001005.DNG"
+covers  = "An in-camera Ricoh DNG: the body's Pentax-format MakerNote as the whole of DNGPrivateData, opening `RICOH\\0II` (IFD at byte 8, offsets from the note's start) — the little-endian, IFD-at-8 shape the Pentax file does not have."
+in_camera_maker_note = "RicohDng"
+[sample.expect]
+dng_version          = "1.2.0.0"
+byte_order           = "little"
+dims                 = [6112, 4064]
+bits                 = 14
+samples              = 1
+photometry           = "Cfa"
+compression          = "LosslessJpeg"
+chunks               = 1
+sub_images           = 2
+undecoded_sub_images = 1
+gain_table_map       = false
+profile              = true
+decodes              = true
+rewritable           = true
+maker_note           = "Absent"
+raw_digest           = "absent"
+unaccounted_spans    = 9
+unaccounted_bytes    = 138
