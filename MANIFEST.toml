@@ -238,3 +238,31 @@ maker_note           = "Absent"
 raw_digest           = "absent"
 unaccounted_spans    = 9
 unaccounted_bytes    = 138
+
+[[sample]]
+path    = "samsung/gx10/_G107701.DNG"
+camera  = "Samsung GX10"
+sha256  = "44cbb7980b320c0920d999758eb8a3f27e6b98dd14afc3dfc135bc8526abda58"
+license = "CC0-1.0"
+source  = "https://raw.pixls.us/data/Samsung/GX10/_G107701.DNG"
+covers  = "An in-camera DNG of a Pentax-built Samsung body: its Pentax-format MakerNote as the whole of DNGPrivateData, opening `SAMSUNG\\0MM` (IFD at byte 10, offsets from the note's start). Also the only uncompressed raw packed at 12 bits, in one big-endian strip."
+in_camera_maker_note = "SamsungDng"
+[sample.expect]
+dng_version          = "1.1.0.0"
+byte_order           = "big"
+dims                 = [3936, 2624]
+bits                 = 12
+samples              = 1
+photometry           = "Cfa"
+compression          = "Uncompressed"
+chunks               = 1
+sub_images           = 2
+undecoded_sub_images = 1
+gain_table_map       = false
+profile              = true
+decodes              = true
+rewritable           = true
+maker_note           = "Absent"
+raw_digest           = "absent"
+unaccounted_spans    = 0
+unaccounted_bytes    = 0

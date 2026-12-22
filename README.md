@@ -20,7 +20,7 @@ corpus cannot cover — vendor quirks, real MakerNotes, and the layouts real fir
 
 ## The corpus
 
-Eight files, chosen so that each one is the *only* member exercising something:
+Nine files, chosen so that each one is the *only* member exercising something:
 
 | Path | Camera | What it is the only file to prove |
 | ---- | ------ | --------------------------------- |
@@ -32,8 +32,9 @@ Eight files, chosen so that each one is the *only* member exercising something:
 | `leica/m10/f5381888.dng` | Leica M10 | Raw living in **IFD0 itself** rather than a sub-IFD; three preview sub-IFDs with no `RowsPerStrip`; a 4096-byte MakerNote |
 | `pentax/k-50/IMGP1385.DNG` | Pentax K-50 | Written in camera, not by a converter: the body's own MakerNote is the whole of `DNGPrivateData`, opening `PENTAX \0MM` |
 | `ricoh/gr-iiix/R0001005.DNG` | Ricoh GR IIIx | Written in camera: the body's Pentax-format MakerNote is the whole of `DNGPrivateData`, opening `RICOH\0II` (IFD at byte 8, little-endian) |
+| `samsung/gx10/_G107701.DNG` | Samsung GX10 | Written in camera: the Pentax-built body's MakerNote is the whole of `DNGPrivateData`, opening `SAMSUNG\0MM`; also the only uncompressed raw packed at 12 bits |
 
-Total ≈ 212 MiB. They are deliberately kept whole: cropping or re-encoding them would destroy
+Total ≈ 228 MiB. They are deliberately kept whole: cropping or re-encoding them would destroy
 the byte-completeness and stored-digest properties that make them worth testing against.
 
 ## `MANIFEST.toml`
@@ -55,4 +56,4 @@ sha256sum -c <(awk -F'"' '/^path/{p=$2} /^sha256/{print $2"  "p}' MANIFEST.toml)
 2. Add it under `<make>/<model>/`, keeping the file byte-identical to upstream.
 3. Add a `[[sample]]` block with `source`, `sha256`, `license`, and the `expect` table.
 4. Say in the table above what it is the *only* file to prove. If nothing, it is not worth
-   212 MiB of everyone's bandwidth.
+   228 MiB of everyone's bandwidth.
